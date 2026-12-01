@@ -31,4 +31,11 @@ const renderPictures = (photos) => {
   picturesContainer.appendChild(fragment);
 };
 
-export { renderPictures };
+// Функция удаляет все миниатюры из контейнера
+// Используется при переключении фильтра, чтобы нарисовать новые
+const clearPictures = () => {
+  const pictures = picturesContainer.querySelectorAll('.picture');
+  pictures.forEach((picture) => picture.remove());
+};
+
+export { renderPictures, clearPictures};

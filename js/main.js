@@ -3,6 +3,7 @@ import { getData } from './api.js';
 import { showErrorMessage } from './messages.js';
 import { renderPictures } from './render-pictures.js';
 import { initGallery } from './gallery.js';
+import { initFilters } from './filters.js';
 import './upload-form.js';
 import './image-editor.js';
 
@@ -17,6 +18,7 @@ const initApp = async () => {
 
     //обработчики клика для открытия полноразмерного режима
     initGallery(photos);
+    initFilters(photos);
 
   } catch (error) {
     showErrorMessage();
