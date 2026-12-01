@@ -11,6 +11,9 @@ const uploadOverlay = uploadForm.querySelector('.img-upload__overlay');// окн
 const uploadCancelButton = uploadForm.querySelector('.img-upload__cancel');// кнопка «Закрыть»
 const hashtagsField = uploadForm.querySelector('.text__hashtags');// поле хэштегов
 const descriptionField = uploadForm.querySelector('.text__description');// поле комментария
+const previewImage = document.querySelector('.img-upload__preview img');
+const effectPreviews = document.querySelectorAll('.effects__preview');
+let currentObjectUrl = null;
 
 //Константы для валидации
 const MAX_HASHTAGS_COUNT = 5;// нельзя больше 5 хэштегов
@@ -34,6 +37,10 @@ const closeUploadForm = () => {
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onEscKeyDown);
 
+  if (currentObjectUrl) {
+    URL.revokeObjectURL(currentObjectUrl);
+    currentObjectUrl = null;
+  }
   // Сброс масштаба и эффектов (если есть модуль image-editor)
   resetEditor();
 };
@@ -85,10 +92,32 @@ pristine.addValidator(hashtagsField, validateHashtagCount, `Нельзя ука�
 pristine.addValidator(hashtagsField, validateHashtagUnique, 'Хэштеги не должны повторяться');
 pristine.addValidator(descriptionField, validateComment, `Длина комментария не может составлять больше ${MAX_COMMENT_LENGTH} символов`);
 
-//ОБРАБОТЧИКИ СОБЫТИЙ
+const updatePreview = () => {
+  const file = uploadInput.files[0]; // Берем первый выбранный файл
 
+  if (!file) {
+    return;
+  }
+
+  if (currentObjectUrl) {
+    URL.revokeObjectURL(currentObjectUrl);
+  }
+
+  currentObjectUrl = URL.createObjectURL(file);
+
+  previewImage.src = currentObjectUrl;
+
+  effectPreviews.forEach((preview) => {
+    preview.style.backgroundImage = `url('${currentObjectUrl}')`;
+  });
+};
+
+//Обработчики событий
 //открытие
-uploadInput.addEventListener('change', openUploadForm);
+uploadInput.addEventListener('change', () => {
+  updatePreview();
+  openUploadForm();
+});
 
 //закрытие
 uploadCancelButton.addEventListener('click', closeUploadForm);
