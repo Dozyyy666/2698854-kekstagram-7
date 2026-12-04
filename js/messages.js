@@ -1,22 +1,21 @@
 // Модуль отвечает за показ и скрытие сообщений об успехе/ошибке
-
 const successTemplate = document.querySelector('#success').content;
 const errorTemplate = document.querySelector('#error').content;
 const dataErrorTemplate = document.querySelector('#data-error').content;
 
 // Универсальная функция показа сообщения
 const showMessage = (template, buttonSelector) => {
-  const messageElement = template.cloneNode(true);
+  //Удаляем все существующие сообщения чтобы не было наложений
+  document.querySelectorAll('.success, .error, .data-error').forEach((el) => el.remove());
 
-  const messageBlock = messageElement.firstElementChild; // <section class="error"> или <section class="success">
+  const messageElement = template.cloneNode(true);
+  const messageBlock = messageElement.firstElementChild;
   const closeButton = messageBlock.querySelector(buttonSelector);
 
   document.body.appendChild(messageElement);
-  messageBlock.style.zIndex = '10000';
 
-  messageBlock.querySelectorAll('*').forEach(el => {
-    el.style.zIndex = '10000';
-  });
+  //Максимальный z-index, чтобы переопределить stacking context от transform
+  messageBlock.style.zIndex = '2147483647';
 
   // Функция закрытия сообщения
   const closeMessage = () => {
@@ -25,8 +24,10 @@ const showMessage = (template, buttonSelector) => {
     document.removeEventListener('click', onOutsideClick);
   };
 
+  //Клик по кнопке
   closeButton.addEventListener('click', closeMessage);
 
+  //Esc
   const onEscKey = (event) => {
     if (event.key === 'Escape') {
       closeMessage();
@@ -34,23 +35,23 @@ const showMessage = (template, buttonSelector) => {
   };
   document.addEventListener('keydown', onEscKey);
 
+  //Клик вне внутреннего блока (по подложке) — закрываем
   const onOutsideClick = (event) => {
     const isButtonClick = event.target.closest('.success__button, .error__button');
     const isInnerContent = event.target.closest('.success__inner, .error__inner');
-    const clickedMessage = event.target.closest('.success, .error');
-
-    if (clickedMessage === messageBlock && !isButtonClick && !isInnerContent) {
+    if (!isButtonClick && !isInnerContent && messageBlock.contains(event.target)) {
       closeMessage();
     }
   };
+  document.addEventListener('click', onOutsideClick);
 };
 
 const showSuccessMessage = () => {
-  showMessage(successTemplate, '.success__button'); //успех
+  showMessage(successTemplate, '.success__button');
 };
 
 const showErrorMessage = () => {
-  showMessage(errorTemplate, '.error__button');//ошибка
+  showMessage(errorTemplate, '.error__button');
 };
 
 const showDataErrorMessage = () => {

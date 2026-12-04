@@ -4,7 +4,7 @@ import { sendData } from './api.js';
 import { showSuccessMessage, showErrorMessage } from './messages.js';
 import { resetEditor } from './image-editor.js';
 
-// === Элементы формы ===
+//Элементы формы
 const uploadForm = document.querySelector('.img-upload__form');
 const uploadInput = uploadForm.querySelector('.img-upload__input');
 const uploadOverlay = uploadForm.querySelector('.img-upload__overlay');
@@ -17,12 +17,12 @@ const effectPreviews = document.querySelectorAll('.effects__preview');
 // Переменная для хранения URL выбранного файла
 let currentObjectUrl = null;
 
-// === Константы для валидации ===
+//Константы для валидации
 const MAX_HASHTAGS_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
 const HASHTAG_REGEXP = /^#[a-zа-яё0-9]{1,19}$/i;
 
-// === Функции валидации ===
+//Функции валидации
 const getHashtags = (value) => value.trim().split(/\s+/).filter(Boolean);
 
 const validateHashtagFormat = (value) =>
@@ -38,7 +38,7 @@ const validateHashtagUnique = (value) => {
 
 const validateComment = (value) => value.length <= MAX_COMMENT_LENGTH;
 
-// === Инициализация Pristine ===
+//Инициализация Pristine
 const pristine = new Pristine(uploadForm, {
   classTo: 'img-upload__field-wrapper',
   errorTextParent: 'img-upload__field-wrapper',
@@ -49,7 +49,7 @@ pristine.addValidator(hashtagsField, validateHashtagCount, `Нельзя ука�
 pristine.addValidator(hashtagsField, validateHashtagUnique, 'Хэштеги не должны повторяться');
 pristine.addValidator(descriptionField, validateComment, `Длина комментария не может составлять больше ${MAX_COMMENT_LENGTH} символов`);
 
-// === Открытие формы ===
+//Открытие формы
 const openUploadForm = () => {
   uploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
@@ -58,7 +58,7 @@ const openUploadForm = () => {
   resetEditor();
 };
 
-// === Закрытие формы ===
+//Закрытие формы
 const closeUploadForm = () => {
   uploadForm.reset();
   uploadInput.value = '';
@@ -77,21 +77,25 @@ const closeUploadForm = () => {
   resetEditor();
 };
 
-// === Обработчик Esc ===
+//Обработчик Esc
 const onEscKeyDown = (event) => {
   if (event.key === 'Escape' && !uploadOverlay.classList.contains('hidden')) {
+    //Если на странице есть открытое сообщение — не трогаем форму
+    if (document.querySelector('.success, .error, .data-error')) {
+      return;
+    }
     closeUploadForm();
   }
 };
 
-// === Блокировка Esc внутри полей ввода ===
+//блокировка Esc внутри полей ввода
 const blockEsc = (event) => {
   if (event.key === 'Escape') {
     event.stopPropagation();
   }
 };
 
-// === Подстановка выбранного фото в превью ===
+//Подстановка выбранного фото в превью
 const updatePreview = () => {
   const file = uploadInput.files[0];
 
@@ -129,20 +133,17 @@ document.addEventListener('keydown', onEscKeyDown);
 // Отправка формы через AJAX
 uploadForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-
   if (!pristine.validate()) {
     return;
   }
-
   const submitButton = uploadForm.querySelector('.img-upload__submit');
   submitButton.disabled = true;
 
   try {
     const formData = new FormData(uploadForm);
     await sendData(formData);
-
-    showSuccessMessage();
     closeUploadForm();
+    showSuccessMessage();
   } catch (error) {
     showErrorMessage();
   } finally {
