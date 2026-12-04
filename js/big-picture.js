@@ -57,6 +57,8 @@ const renderNextComments = () => {
   // Если показали все комментарии - прячем кнопку
   if (shownCommentsCount >= currentComments.length) {
     commentsLoader.classList.add('hidden');
+  } else {
+    commentsLoader.classList.remove('hidden');
   }
 };
 
@@ -74,10 +76,8 @@ const openBigPicture = (photo) => {
 
   // Показываем счетчик и кнопку (просто удаляем hidden а не добавляем)
   socialCommentCount.classList.remove('hidden');
-  commentsLoader.classList.remove('hidden');
 
   bigPicture.classList.remove('hidden');
-
   document.body.classList.add('modal-open');
 };
 

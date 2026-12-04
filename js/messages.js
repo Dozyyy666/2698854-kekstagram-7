@@ -12,6 +12,11 @@ const showMessage = (template, buttonSelector) => {
   const closeButton = messageBlock.querySelector(buttonSelector);
 
   document.body.appendChild(messageElement);
+  messageBlock.style.zIndex = '10000';
+
+  messageBlock.querySelectorAll('*').forEach(el => {
+    el.style.zIndex = '10000';
+  });
 
   // Функция закрытия сообщения
   const closeMessage = () => {
@@ -30,11 +35,14 @@ const showMessage = (template, buttonSelector) => {
   document.addEventListener('keydown', onEscKey);
 
   const onOutsideClick = (event) => {
-    if (!messageBlock.contains(event.target)) {
+    const isButtonClick = event.target.closest('.success__button, .error__button');
+    const isInnerContent = event.target.closest('.success__inner, .error__inner');
+    const clickedMessage = event.target.closest('.success, .error');
+
+    if (clickedMessage === messageBlock && !isButtonClick && !isInnerContent) {
       closeMessage();
     }
   };
-  document.addEventListener('click', onOutsideClick);
 };
 
 const showSuccessMessage = () => {
