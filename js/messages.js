@@ -2,6 +2,7 @@
 
 const successTemplate = document.querySelector('#success').content;
 const errorTemplate = document.querySelector('#error').content;
+const dataErrorTemplate = document.querySelector('#data-error').content;
 
 // Универсальная функция показа сообщения
 const showMessage = (template, buttonSelector) => {
@@ -44,4 +45,8 @@ const showErrorMessage = () => {
   showMessage(errorTemplate, '.error__button');//ошибка
 };
 
-export { showSuccessMessage, showErrorMessage };
+const showDataErrorMessage = () => {
+  showMessage(dataErrorTemplate, '.error__button');
+};
+
+export { showSuccessMessage, showErrorMessage, showDataErrorMessage };

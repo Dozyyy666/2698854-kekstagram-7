@@ -2,7 +2,6 @@
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImg = bigPicture.querySelector('.big-picture__img img');
 const likesCount = bigPicture.querySelector('.likes-count');
-const commentsCount = bigPicture.querySelector('.comments-count');
 const socialComments = bigPicture.querySelector('.social__comments');
 const socialCaption = bigPicture.querySelector('.social__caption');
 const socialCommentCount = bigPicture.querySelector('.social__comment-count');
@@ -35,8 +34,8 @@ const clearComments = () => {
 };
 
 const updateCommentCounter = () => {
-  const shownSpan = socialCommentCount.querySelector('.social__comment-shown');
-  const totalSpan = socialCommentCount.querySelector('.comments-count');
+  const shownSpan = socialCommentCount.querySelector('.social__comment-shown-count');
+  const totalSpan = socialCommentCount.querySelector('.social__comment-total-count');
   shownSpan.textContent = shownCommentsCount;
   totalSpan.textContent = currentComments.length;
 };

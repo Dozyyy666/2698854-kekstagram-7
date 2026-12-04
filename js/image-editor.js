@@ -176,6 +176,7 @@ initSlider();
 const resetEditor = () => {
   updateScale(SCALE_DEFAULT);
   document.querySelector('#effect-none').checked = true;
+  effectLevelContainer.classList.add('hidden');
   updateSliderForEffect('none');
 };
 
