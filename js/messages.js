@@ -5,7 +5,7 @@ const dataErrorTemplate = document.querySelector('#data-error').content;
 
 // Универсальная функция показа сообщения
 const showMessage = (template, buttonSelector) => {
-  //Удаляем все существующие сообщения чтобы не было наложений
+  // Удаляем все существующие сообщения, чтобы не было наложений
   document.querySelectorAll('.success, .error, .data-error').forEach((el) => el.remove());
 
   const messageElement = template.cloneNode(true);
@@ -14,35 +14,31 @@ const showMessage = (template, buttonSelector) => {
 
   document.body.appendChild(messageElement);
 
-  //Максимальный z-index, чтобы переопределить stacking context от transform
   messageBlock.style.zIndex = '2147483647';
 
   // Функция закрытия сообщения
-  const closeMessage = () => {
+  function closeMessage() {
     messageBlock.remove();
     document.removeEventListener('keydown', onEscKey);
     document.removeEventListener('click', onOutsideClick);
-  };
+  }
 
-  //Клик по кнопке
-  closeButton.addEventListener('click', closeMessage);
-
-  //Esc
-  const onEscKey = (event) => {
+  function onEscKey(event) {
     if (event.key === 'Escape') {
       closeMessage();
     }
-  };
-  document.addEventListener('keydown', onEscKey);
+  }
 
-  //Клик вне внутреннего блока (по подложке) — закрываем
-  const onOutsideClick = (event) => {
+  function onOutsideClick(event) {
     const isButtonClick = event.target.closest('.success__button, .error__button');
     const isInnerContent = event.target.closest('.success__inner, .error__inner');
     if (!isButtonClick && !isInnerContent && messageBlock.contains(event.target)) {
       closeMessage();
     }
-  };
+  }
+
+  closeButton.addEventListener('click', closeMessage);
+  document.addEventListener('keydown', onEscKey);
   document.addEventListener('click', onOutsideClick);
 };
 

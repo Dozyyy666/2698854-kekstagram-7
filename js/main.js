@@ -14,7 +14,6 @@ const initApp = async () => {
     initGallery(photos);
     initFilters(photos);
   } catch (error) {
-    console.error('Не удалось загрузить данные с сервера', error);
     showDataErrorMessage();
   }
 };
